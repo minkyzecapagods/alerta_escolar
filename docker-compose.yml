@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16
+    container_name: alerta_escolar_db
+    environment:
+      POSTGRES_DB: alerta_escolar
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d:ro   # executa 01_ddl.sql na primeira subida
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d alerta_escolar"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+volumes:
+  pgdata:

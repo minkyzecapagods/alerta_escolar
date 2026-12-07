@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alerta Escolar · IMD0401</title>
+<link rel="stylesheet" href="/static/fonts.css">
+<script src="/static/chart.umd.js"></script>
+<style>
+:root{--p:#1858A8;--a:#F38218;--ink:#162432;--bg:#F1F4F8;--ln:#E3E9F1}
+*{border-radius:0!important;box-shadow:none!important;box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px 'DM Sans',sans-serif}
+.num,td.n{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:Lora,serif;color:var(--p);margin:0 0 10px}
+.util{background:#E5DFD6;text-align:right;padding:6px 32px;font-size:13px}.util a{color:var(--p);margin-left:22px;cursor:pointer}
+nav{background:var(--p);color:#fff;display:flex;justify-content:space-between;padding:0 32px;align-items:end}
+nav b{font:700 20px Lora;padding:16px 0}nav span{display:inline-block;padding:16px 18px;cursor:pointer}nav .on{border-bottom:3px solid var(--a);font-weight:700}
+main{padding:28px 32px;max-width:1240px;margin:auto}
+.card{background:#fff;border:1px solid var(--ln);padding:20px;margin-bottom:20px}
+.grid{display:grid;gap:20px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:900px){.g2,.g3,.g4,.g5{grid-template-columns:1fr 1fr}}
+.banner{background:var(--p);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;margin-bottom:24px;overflow:hidden;border-left:6px solid var(--a)}
+.banner h2{color:#fff;margin:0;font-size:26px}.banner p{margin:4px 0 0;opacity:.85}.banner svg{height:90px;margin:-10px 0}
+.hero{background:#EEF0F2;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:40px 48px;margin-bottom:28px;position:relative}
+.hero .t1{font:700 44px Lora;color:var(--p)}.hero .t2{font:800 76px/1 Montserrat;color:var(--a);margin:4px 0 18px}
+.box{border:1px solid var(--p);background:rgba(255,255,255,.7);padding:10px 18px;display:inline-block;color:var(--p)}
+.hero:after{content:"";position:absolute;left:20px;bottom:16px;width:44px;height:44px;border-left:2px solid #fff;border-bottom:2px solid var(--p)}
+.kpi{padding:18px;background:var(--p);color:#fff}.kpi:nth-child(even){background:var(--a)}.kpi b{display:block;font:800 30px Montserrat}.kpi span{font-size:13px;opacity:.92}
+.kpis{display:grid;gap:16px;margin-bottom:20px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.perfil{background:#fff;border:1px solid var(--ln);border-left:5px solid var(--p);padding:18px}.perfil:nth-child(even){border-left-color:var(--a)}
+.perfil p{margin:10px 0 0}.perfil small{color:#5A6B7C}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#4A5B6C}
+.fld input,.fld select{text-transform:none;letter-spacing:0;font-weight:400;font-size:15px;color:var(--ink)}.frow{display:flex;flex-wrap:wrap;gap:22px 28px;align-items:end}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer;padding-bottom:7px}
+button,select,input{font:inherit;border:1px solid #CBD5E1;padding:9px 12px;background:#fff;color:var(--ink)}
+button{background:var(--p);color:#fff;border-color:var(--p);cursor:pointer;font-weight:500}button.a{background:var(--a);border-color:var(--a)}button.x{background:#fff;color:var(--ink);border-color:#CBD5E1}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:var(--p);color:#fff;text-align:left;padding:8px 10px;font-weight:500}td{padding:8px 10px;border-bottom:1px solid var(--ln)}
+tr.row:hover td{background:var(--bg);cursor:pointer}.risk{background:var(--a);color:#fff;padding:2px 8px;font-size:12px;font-weight:700}
+#err{background:var(--a);color:#fff;padding:12px 32px;display:none;font-weight:500}.alert{background:var(--a);color:#fff;padding:12px 16px;margin-bottom:16px}
+#modal{position:fixed;inset:0;background:rgba(22,36,50,.55);display:none;place-items:center;z-index:9;padding:20px}
+.pop{background:#fff;width:min(820px,100%);max-height:88vh;overflow:auto;padding:0 28px 28px;border-top:6px solid var(--a)}
+.pop .hd{display:flex;justify-content:space-between;align-items:start;margin-bottom:12px;position:sticky;top:0;background:#fff;padding:22px 0 10px;z-index:2;border-bottom:1px solid var(--ln)}.sec{margin:22px 0 8px;font:700 17px Lora;color:var(--p);border-bottom:1px solid var(--ln);padding-bottom:6px}
+td,th{white-space:nowrap}.pop th{white-space:normal}input[type=range]{accent-color:var(--p);padding:0}input[type=checkbox]{accent-color:var(--p);width:18px;height:18px}:focus-visible{outline:3px solid var(--a);outline-offset:2px}.scroll{max-height:600px;overflow:auto;border:1px solid var(--ln)}.scroll th{position:sticky;top:0;z-index:1}
+.perfil{display:flex;flex-direction:column}.perfil .go{margin-top:auto;padding-top:16px;margin-bottom:0}.who{float:left;opacity:.85}.brand{cursor:pointer}
+@media(max-width:700px){main{padding:16px}.g2,.g3,.g4,.g5{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding:28px 22px}.hero .t1{font-size:26px}.hero .t2{font-size:40px}.hero svg{display:none}.hero:after{display:none}
+.banner{padding:16px}.banner h2{font-size:21px}.banner svg{display:none}nav{padding:0 12px;flex-wrap:wrap}nav span{padding:12px 10px}.util{padding:6px 12px;font-size:12px}.util a{margin-left:12px}.who{float:none;display:block;text-align:left;margin-bottom:2px}.pop{padding:18px}.frow{gap:16px}.chartbox{height:250px}.box{display:block}}
+.chartbox{position:relative;height:300px}.mut{color:#5A6B7C;font-size:13px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="art" viewBox="0 0 300 200"><rect x="95" y="10" width="190" height="150" fill="#E8D3A8"/><rect x="105" y="20" width="170" height="130" fill="#2F5D45"/>
+<circle cx="250" cy="22" r="22" fill="#A8C94B"/><rect x="120" y="95" width="34" height="34" fill="#E5D93A"/><rect x="160" y="95" width="34" height="34" fill="#4CAF50"/><rect x="200" y="95" width="34" height="34" fill="#1858A8"/>
+<g font-family="Montserrat" font-weight="800" font-size="26" fill="#fff"><text x="126" y="121">A</text><text x="168" y="121">b</text><text x="208" y="121">c</text></g>
+<circle cx="150" cy="55" r="17" fill="none" stroke="#C9CED6" stroke-width="3"/><circle cx="200" cy="55" r="17" fill="none" stroke="#C9CED6" stroke-width="3"/>
+<polygon points="8,150 88,128 92,137 12,160" fill="#F38218"/><polygon points="10,170 90,150 93,159 13,180" fill="#E5D93A"/>
+<rect x="150" y="165" width="140" height="28" fill="#F5C518"/><g fill="#1858A8"><rect x="162" y="171" width="14" height="16"/></g><g fill="#7B2D8E"><rect x="196" y="171" width="14" height="16"/></g><g fill="#F38218"><rect x="230" y="171" width="14" height="16"/></g></symbol></svg>
+<div class="util"><span class="who" id="who"></span><a>UFRN · IMD0401</a><a href="https://archive.ics.uci.edu/dataset/320" target="_blank">Sobre a Base UCI</a><a onclick="sair()">Trocar Perfil</a></div>
+<nav><b class="brand" onclick="sair()" title="Voltar ao início">■ Alerta Escolar</b><div id="tabs"></div></nav><div id="err"></div><main id="app"></main>
+<div id="modal" onclick="if(event.target==this)fechar()"><div class="pop" id="pop" role="dialog" aria-modal="true"></div></div>
+<script>
+const S={},C={};let T=[],PAN=[];const $=id=>document.getElementById(id);const AZ='#1858A8',LA='#F38218',GR='#E2E8F0';
+const NOME={id_aluno:'Aluno',g1:'Nota 1º período',g2:'Nota 2º período',g3:'Nota final',faltas:'Faltas',media_periodos:'Média',nota_media:'Média',variacao_g1_g3:'Variação (1º→final)',situacao_final:'Situação',em_risco:'Situação de risco',reprovacoes_anteriores:'Reprovações anteriores',aulas_pagas:'Aulas particulares',apoio_escolar:'Apoio escolar',apoio_familiar:'Apoio da família',tempo_estudo:'Tempo de estudo',atividades_extra:'Atividades extras',sexo:'Sexo',idade:'Idade',endereco:'Moradia',motivo_escola:'Motivo de escolha da escola',tempo_deslocamento:'Deslocamento até a escola',internet:'Internet em casa',tamanho_familia:'Tamanho da família',status_pais:'Situação dos pais',qualidade_familia:'Relação familiar (1-5)',saude:'Saúde (1-5)',tempo_livre:'Tempo livre (1-5)',sair_com_amigos:'Saídas com amigos (1-5)',dalc:'Álcool em dias úteis (1-5)',walc:'Álcool no fim de semana (1-5)',relacionamento:'Relacionamento amoroso',quer_ensino_superior:'Quer ensino superior',parentesco:'Parentesco',escolaridade:'Escolaridade',ocupacao:'Ocupação',codigo:'Disciplina',nome:'Disciplina',escola:'Escola',disciplina:'Disciplina',disciplinas:'Disciplinas',total_matriculas:'Matrículas',qtd_em_risco:'Em risco',pct_em_risco:'% em risco',taxa_aprovacao:'Aprovação %',media_g3:'Média final',media_g2:'Média 2º período',media_faltas:'Faltas (média)'};
+const VAL={sexo:{F:'Feminino',M:'Masculino'},endereco:{U:'Urbana',R:'Rural'},status_pais:{T:'Moram juntos',A:'Separados'},tamanho_familia:{LE3:'Até 3 pessoas',GT3:'Mais de 3'},parentesco:{MAE:'Mãe',PAI:'Pai'},ocupacao:{teacher:'Professor(a)',health:'Saúde',services:'Serviços públicos',at_home:'Do lar',other:'Outra'},motivo_escola:{home:'Perto de casa',reputation:'Reputação',course:'Curso',other:'Outro'},tempo_estudo:{1:'< 2h/semana',2:'2-5h',3:'5-10h',4:'> 10h'},tempo_deslocamento:{1:'< 15 min',2:'15-30 min',3:'30 min-1h',4:'> 1h'},escolaridade:{0:'Nenhuma',1:'Fundamental I',2:'Fundamental II',3:'Médio',4:'Superior'},codigo:{MAT:'Matemática',POR:'Português'},situacao_final:{APROVADO:'Aprovado',REPROVADO:'Reprovado'}};
+const dc=(x,n=1)=>(+x).toFixed(n).replace('.',','),f0=n=>(+n).toLocaleString('pt-BR'),nm=c=>NOME[c]||c,sn=v=>{if(typeof v=='string'&&/^-?\d+\.\d+$/.test(v))v=+v;return v===true?'Sim':v===false?'Não':typeof v=='number'&&!Number.isInteger(v)?v.toLocaleString('pt-BR'):(v??'-')},fv=(c,v)=>VAL[c]&&VAL[c][v]!==undefined?VAL[c][v]:sn(v);
+// variáveis da visão geral: [rótulo, níveis]
+const E5=['1 · muito baixo','2 · baixo','3 · médio','4 · alto','5 · muito alto'],Q5=['1 · muito ruim','2 · ruim','3 · razoável','4 · boa','5 · excelente'];
+const V={estudo:['Tempo de estudo',['< 2h','2-5h','5-10h','> 10h']],deslocamento:['Deslocamento',['< 15 min','15-30 min','30 min-1h','> 1h']],moradia:['Moradia',{U:'Urbana',R:'Rural'}],internet:['Internet em casa'],apoio_escolar:['Apoio escolar'],apoio_familiar:['Apoio da família'],atividades:['Atividades extras'],pais:['Situação dos pais',{T:'Juntos',A:'Separados'}],familia:['Relação familiar',Q5],saude:['Saúde',Q5],tempo_livre:['Tempo livre',E5],saidas:['Saídas com amigos',E5],dalc:['Álcool nos dias úteis',E5],walc:['Álcool no fim de semana',E5],namoro:['Relacionamento amoroso'],superior:['Quer ensino superior']};
+const lvl=(v,n)=>{const d=V[v][1];return Array.isArray(d)?d[n-1]:d?d[n]:n=='true'?'Sim':n=='false'?'Não':n};
+async function api(p,o={}){const h={'Content-Type':'application/json','X-Perfil':S.perfil||'','X-Escola':S.escola||'','X-Disc':S.disc||'','X-Aluno':S.aluno||''};
+ const r=await fetch(p,{headers:h,...o,body:o.body&&JSON.stringify(o.body)});const j=await r.json();
+ if(!r.ok){const e=$('err');e.textContent=j.erro||'Erro';e.style.display='block';setTimeout(()=>e.style.display='none',5000);throw j}return j}
+function chart(id,cfg){if(C[id])C[id].destroy();const o=cfg.options=cfg.options||{};o.maintainAspectRatio=false;const pl=o.plugins=o.plugins||{};pl.legend={display:cfg.data.datasets.length>1,...(pl.legend||{})};
+ o.scales=cfg.type=='radar'?{r:{min:0,max:5,grid:{color:GR}}}:{x:{grid:{color:GR}},y:{grid:{color:GR},beginAtZero:true}};C[id]=new Chart($(id),cfg)}
+const bar=(l,d,c)=>({label:l,data:d,backgroundColor:c,borderRadius:0});
+const fechar=()=>{$('modal').style.display='none'},abrir=h=>{$('pop').innerHTML=h;$('modal').style.display='grid';$('pop').querySelector('.hd button')?.focus()};
+document.addEventListener('keydown',e=>e.key=='Escape'&&fechar());
+const banner=(t,s)=>`<div class="banner"><div><h2>${t}</h2><p>${s}</p></div><svg viewBox="0 0 300 200"><use href="#art"/></svg></div>`;
+const kp=a=>`<div class="kpis">${a.map(([v,l])=>`<div class="kpi"><b class="num">${v}</b><span>${l}</span></div>`).join('')}</div>`;
+const fld=(l,h)=>`<label class="fld">${l}${h}</label>`;
+function sair(){Object.keys(S).forEach(k=>delete S[k]);$('tabs').innerHTML='';$('who').textContent='';fechar();landing()}
+async function landing(){const k=await api('/api/kpis');const esc='<option value="GP">Gabriel Pereira (GP)</option><option value="MS">Mousinho da Silveira (MS)</option>',all='<option value="ALL">Todas as escolas</option>'+esc;
+ $('app').innerHTML=`<div class="hero"><div><div class="t1">Monitoramento &amp; Prevenção</div><div class="t2">Alerta Escolar</div><div class="box">Sistema integrado de acompanhamento pedagógico — Escolas GP &amp; MS</div></div><svg viewBox="0 0 300 200"><use href="#art"/></svg></div>
+ ${kp([[f0(k.alunos),'alunos acompanhados'],[f0(k.matriculas),'matrículas'],[f0(k.em_risco),'matrículas em risco'],[dc(k.pct)+'%','da rede em risco']])}
+ <h2>Escolha seu perfil</h2><div class="grid g4">
+ <div class="perfil"><h3>Professor</h3>${fld('Escola',`<select id="p1e">${esc}</select>`)}<p>${fld('Disciplina','<select id="p1d"><option value="MAT">Matemática</option><option value="POR">Língua Portuguesa</option></select>')}</p><p class="go"><button onclick="entrar('professor',{escola:p1e.value,disc:p1d.value})">Entrar</button></p></div>
+ <div class="perfil"><h3>Coordenador Pedagógico</h3>${fld('Escola',`<select id="p2e">${all}</select>`)}<p class="go"><button onclick="entrar('coordenador',{escola:p2e.value})">Entrar</button></p></div>
+ <div class="perfil"><h3>Psicólogo / Orientador</h3>${fld('Escola',`<select id="p3e">${all}</select>`)}<p><small>Acesso sigiloso aos dados psicossociais</small></p><p class="go"><button onclick="entrar('psicologo',{escola:p3e.value})">Entrar</button></p></div>
+ <div class="perfil"><h3>Aluno</h3>${fld('Número do aluno (1 a '+k.alunos+')',`<input id="p4i" type="number" min="1" max="${k.alunos}" value="1">`)}<p class="go"><button onclick="entrar('aluno',{aluno:p4i.value})">Entrar</button></p></div></div>`}
+const PERF={professor:'Professor',coordenador:'Coordenador',psicologo:'Psicólogo',aluno:'Aluno'};
+function entrar(p,o){Object.assign(S,{perfil:p,escola:'',disc:'',aluno:'',login:o.escola||''},o);
+ $('who').textContent='Perfil: '+PERF[p]+(o.escola?' · '+(o.escola=='ALL'?'todas as escolas':o.escola):'')+(o.disc?' · '+(o.disc=='MAT'?'Matemática':'Português'):'')+(o.aluno?' · aluno '+o.aluno:'');
+ const t={professor:['Turma','Visão geral da turma'],coordenador:['Dashboard','Auditoria R8'],psicologo:['Visão geral'],aluno:['Meu boletim']}[p];
+ $('tabs').innerHTML=t.map((x,i)=>`<span class="${i?'':'on'}" onclick="aba(${i})">${x}</span>`).join('');aba(0)}
+function aba(i){window.scrollTo(0,0);$('app').innerHTML='<p class="mut" role="status">Carregando…</p>';[...$('tabs').children].forEach((e,j)=>e.classList.toggle('on',i==j));({professor:[viewProf,viewTurmaGeral][i],coordenador:[viewCoord,viewRev][i],psicologo:viewPsi,aluno:viewAluno})[S.perfil]()}
+const CURTO={codigo:'Disciplina',media_periodos:'Média',reprovacoes_anteriores:'Reprov.',situacao_final:'Situação',variacao_g1_g3:'Variação',disciplinas:'Em risco em',id_aluno:'Aluno',nota_media:'Média',g1:'1º per.',g2:'2º per.',g3:'Final',apoio_escolar:'Apoio',em_risco:'Risco'};
+function tabela(rows,cols,click,curto){return `<div class="${rows.length>12?'scroll':''}" style="overflow:auto"><table><tr>${cols.map(c=>`<th>${curto&&CURTO[c]||nm(c)}</th>`).join('')}</tr>${rows.map(r=>`<tr class="row" ${click?`onclick="${click}(${r.id_aluno})"`:''}>${cols.map(c=>`<td class="n">${c=='em_risco'&&r[c]?'<span class="risk">RISCO</span>':c=='em_risco'?'<span class="mut">Sem risco</span>':fv(c,r[c])}</td>`).join('')}</tr>`).join('')}</table></div>`}
+// ---- Visão geral reutilizável (agregados): variável × métrica
+function explorar(box,vars,ini){const op=vars.map(v=>`<option value="${v}">${V[v][0]}</option>`).join('');
+ $(box).innerHTML=`<div class="frow">${fld('Atributo',`<select id="xv" onchange="xdraw()">${op}</select>`)}${fld('Mostrar','<select id="xm" onchange="xdraw()"><option value="media">Nota média</option><option value="pct_risco">% em risco</option><option value="faltas">Faltas (média)</option><option value="n">Nº de alunos</option></select>')}</div><div class="chartbox" style="margin-top:14px"><canvas id="xc"></canvas></div><p class="mut" id="xn"></p>`;
+ if(ini)xv.value=ini;xdraw()}
+function xdraw(){const v=xv.value,m=xm.value,r=PAN.filter(x=>x.var==v),lab={media:'Nota média (0-20)',pct_risco:'% de alunos em risco',faltas:'Faltas médias',n:'Número de alunos'}[m];
+ chart('xc',{type:'bar',data:{labels:r.map(x=>lvl(v,x.nivel)+' (n='+x.n+')'),datasets:[bar(lab,r.map(x=>+x[m]),m=='pct_risco'?LA:AZ)]},options:{plugins:{title:{display:true,text:V[v][0]+' — '+lab}}}});
+ $('xn').textContent='Somente agregados; grupos com menos de 5 alunos são omitidos (LGPD).'}
+const pct=(v,f)=>{const r=PAN.filter(x=>x.var==v),t=r.reduce((s,x)=>s+x.n,0);return t?dc(100*r.filter(x=>f(x.nivel)).reduce((s,x)=>s+x.n,0)/t)+'%':'-'};
+// ---- Professor
+const kpiT=()=>{const n=T.length,r=T.filter(x=>x.em_risco).length,m=k=>T.reduce((s,x)=>s+(+x[k]||0),0)/n;return kp([[n,'matriculados'],[r+' ('+dc(100*r/n)+'%)','em risco'],[dc(m('nota_media'),2),'média geral da turma'],[dc(m('faltas'),2),'faltas por aluno']])};
+async function viewProf(){[T,PAN]=await Promise.all([api('/api/turma'),api('/api/panorama')]);
+ $('app').innerHTML=banner('Turma · '+(S.escola=='GP'?'Gabriel Pereira':'Mousinho da Silveira'),(S.disc=='MAT'?'Matemática':'Língua Portuguesa'))+`<div id="kpt">${kpiT()}</div>`+
+ `<div class="card"><div class="frow">${fld('Nota do 2º período abaixo de: <span class="num" id="limv">10</span>','<input id="lim" type="range" min="0" max="20" step="0.5" value="10" oninput="lista()">')}
+ <label class="chk"><input type="checkbox" id="fm" onchange="lista()"> Média abaixo da turma</label><label class="chk"><input type="checkbox" id="fa" onchange="lista()"> Só com apoio escolar</label>
+ ${fld('Ordenar por','<select id="ord" onchange="lista()"><option value="id_aluno">Número do aluno</option><option value="nota_media">Média</option><option value="g1">Nota 1º período</option><option value="g2">Nota 2º período</option><option value="g3">Nota final</option><option value="faltas">Faltas</option></select>')}
+ ${fld('Ordem','<select id="dir" onchange="lista()"><option value="1">Crescente</option><option value="-1">Decrescente</option></select>')}</div></div>
+ <div class="grid g2"><div class="card"><div id="lst"></div></div><div><div class="card"><div class="chartbox"><canvas id="h"></canvas></div></div><div class="card"><div class="chartbox"><canvas id="d"></canvas></div></div><div class="card"><div class="chartbox"><canvas id="e"></canvas></div></div></div></div>`;lista();graf()}
+function lista(){$('limv').textContent=lim.value;const L=+lim.value,k=ord.value,d=+dir.value;let x=T.filter(a=>a.g2<L&&(!fm.checked||+a.nota_media<+a.media_turma)&&(!fa.checked||a.apoio_escolar));x.sort((a,b)=>(a[k]-b[k])*d);
+ $('lst').innerHTML=`<p><b>${x.length}</b> alunos · média da turma: <b class="num">${sn(T[0]?.media_turma)}</b> <span class="mut">(clique para abrir o prontuário)</span></p>`+tabela(x,['id_aluno','nota_media','g1','g2','g3','faltas','apoio_escolar','em_risco'],'prontuario',true)}
+function graf(){const f=k=>{const b=Array(10).fill(0);T.forEach(x=>x[k]!=null&&b[Math.min(9,x[k]>>1)]++);return b};
+ chart('h',{type:'bar',data:{labels:[...Array(10)].map((_,i)=>`${2*i}-${2*i+1}`),datasets:[bar('1º período',f('g1'),'#9DB8DB'),bar('2º período',f('g2'),AZ),bar('Final',f('g3'),LA)]},options:{plugins:{title:{display:true,text:'Distribuição das notas (corte de aprovação: 10)'}}}});
+ chart('d',{type:'scatter',data:{datasets:[{label:'Aluno',data:T.map(x=>({x:x.faltas,y:+x.nota_media})),backgroundColor:T.map(x=>+x.nota_media<10?LA:AZ),pointStyle:'rect',pointRadius:4}]},options:{plugins:{title:{display:true,text:'Faltas × média do aluno'},legend:{display:false}}}});
+ const r=PAN.filter(x=>x.var=='estudo');chart('e',{type:'bar',data:{labels:r.map(x=>lvl('estudo',x.nivel)),datasets:[bar('Média das notas',r.map(x=>+x.media),AZ)]},options:{plugins:{title:{display:true,text:'Tempo de estudo × média das notas'},legend:{display:false}}}})}
+async function viewTurmaGeral(){PAN=await api('/api/panorama');
+ $('app').innerHTML=banner('Visão geral da turma','Perfil coletivo da turma — dados agregados, sem identificar alunos')+kp([[pct('apoio_escolar',n=>n=='true'),'têm apoio escolar'],[pct('internet',n=>n=='true'),'têm internet em casa'],[pct('superior',n=>n=='true'),'querem ensino superior'],[pct('familia',n=>n<=2),'relação familiar fraca'],[pct('walc',n=>n>=4),'álcool alto no fim de semana']])+`<div class="card" id="box"></div>`;explorar('box',Object.keys(V),'estudo')}
+// ---- Prontuário (pop-up; o servidor decide as colunas)
+async function prontuario(id){const a=await api('/api/aluno/'+id);const ocu=['disciplinas','responsaveis','id_aluno','escola','id_escola','em_revisao'];const campos=Object.keys(a).filter(k=>!ocu.includes(k));const dis=a.disciplinas.map(d=>d.codigo);let form='';
+ if(S.perfil=='professor')form=`<div class="sec">Lançar notas e faltas</div><div class="frow">${fld('Disciplina',`<select id="fd">${dis.map(d=>`<option value="${d}">${fv('codigo',d)}</option>`)}</select>`)}${['n1:Nota 1º período','n2:Nota 2º período','n3:Nota final','nf:Faltas'].map(s=>fld(s.split(':')[1],`<input id="${s.split(':')[0]}" type="number" min="0" ${s[1]=='f'?'':'max="20"'} style="width:120px">`)).join('')}<button onclick="lancar(${id})">Gravar</button></div><div id="res"></div>`;
+ if(S.perfil=='coordenador')form=`<div class="sec">Intervenção pedagógica</div><div class="frow"><label class="chk"><input type="checkbox" id="ia" ${a.apoio_escolar?'checked':''}> Apoio escolar</label><label class="chk"><input type="checkbox" id="if" ${a.apoio_familiar?'checked':''}> Apoio da família</label>${fld('Tempo de estudo',`<select id="it">${[1,2,3,4].map(i=>`<option value="${i}" ${a.tempo_estudo==i?'selected':''}>${VAL.tempo_estudo[i]}</option>`)}</select>`)}<button onclick="interv(${id})">Salvar</button></div><div id="res"></div>`;
+ abrir(`<div class="hd"><div><h2 style="margin:0">Aluno ${id}</h2><span class="mut">${a.escola}</span></div><button class="x" onclick="fechar()">Fechar ✕</button></div>${a.em_revisao?'<div class="alert">Cadastro ambíguo (R8): em revisão</div>':''}
+ <div class="sec">Dados do aluno</div>${`<table>${campos.map(k=>`<tr><td>${nm(k)}</td><td class="n">${fv(k,a[k])}</td></tr>`).join('')}</table>`}
+ ${a.responsaveis.length?'<div class="sec">Responsáveis</div>'+tabela(a.responsaveis,['parentesco','escolaridade','ocupacao']):''}
+ <div class="sec">Disciplinas</div>${tabela(a.disciplinas,['codigo','g1','g2','g3','media_periodos','faltas','reprovacoes_anteriores','situacao_final','em_risco'],null,true)}${form}
+ ${S.perfil!='professor'?'<div class="sec">Perfil do aluno × média da escola</div><div class="chartbox"><canvas id="rd"></canvas></div><p class="mut">Com duas disciplinas, rendimento e faltas são a média entre elas.</p>':''}`);
+ if(S.perfil!='professor')radar('rd',id,S.perfil!='aluno'?'Equilíbrio de rotina':'Tempo livre')}
+async function radar(cv,id,eq){const r=await api('/api/radar/'+id),ax=['dedicacao','assiduidade','rendimento','suporte','bem_estar','equilibrio'];
+ chart(cv,{type:'radar',data:{labels:['Dedicação ao estudo','Assiduidade','Rendimento','Suporte familiar','Saúde e bem-estar',eq],datasets:r.map(s=>({label:s.serie=='aluno'?'Aluno':'Média da escola',data:ax.map(k=>+s[k]),borderColor:s.serie=='aluno'?LA:AZ,backgroundColor:s.serie=='aluno'?'rgba(243,130,24,.18)':'transparent'}))}})}
+async function lancar(id){const v=x=>x.value===''?null:+x.value;try{const r=await api('/api/notas',{method:'POST',body:{id_aluno:id,disc:fd.value,g1:v(n1),g2:v(n2),g3:v(n3),faltas:v(nf)}});
+ T=await api('/api/turma');lista();graf();$('kpt').innerHTML=kpiT();await prontuario(id);$('res').innerHTML=`<p class="box" role="status" style="margin-top:14px">✔ Gravado. Recalculado pelo banco: média <b class="num">${sn(r.media_periodos)}</b> · risco <b>${sn(r.em_risco)}</b> · situação <b>${fv('situacao_final',r.situacao_final)}</b></p>`;$('pop').scrollTop=1e5}catch(e){}}
+async function interv(id){try{const r=await api('/api/apoio',{method:'POST',body:{id_aluno:id,apoio_escolar:ia.checked,apoio_familiar:$('if').checked,tempo_estudo:+it.value}});await prontuario(id);$('res').innerHTML=`<p class="box" role="status" style="margin-top:14px">✔ Atualizado: apoio escolar ${sn(r.apoio_escolar)}, família ${sn(r.apoio_familiar)}, estudo ${fv('tempo_estudo',r.tempo_estudo)}</p>`;$('pop').scrollTop=1e5}catch(e){}}
+const busca=()=>`<div class="card"><div class="sec" style="margin-top:0">Alunos que precisam de atenção</div><p class="mut">Menores médias entre os alunos em risco. Clique em uma linha para abrir o prontuário, ou busque pelo número.</p><div id="att"></div><div class="frow" style="margin-top:16px">${fld('Buscar aluno pelo número','<input id="bid" type="number" min="1" max="686" value="1" style="width:140px">')}<button onclick="prontuario(+bid.value)">Abrir prontuário</button></div></div>`;
+async function att(){const r=await api('/api/atencao');$('att').innerHTML=tabela(r.map(x=>({...x,disciplinas:x.disciplinas.split(',').map(d=>fv('codigo',d)).join(' e ')})),['id_aluno','escola','nota_media','faltas','disciplinas'],'prontuario',true)}
+// ---- Coordenador
+async function viewCoord(){const [r,p]=await Promise.all([api('/api/resumo'),api('/api/panorama')]);PAN=p;const rot=x=>x.id_escola+' · '+(x.cod_disc=='MAT'?'Mat.':'Port.');const tot=r.reduce((s,x)=>s+x.total_matriculas,0),ri=r.reduce((s,x)=>s+x.qtd_em_risco,0);
+ $('app').innerHTML=banner('Dashboard de rendimento','Comparativo por escola e disciplina · '+(S.escola&&S.escola!='ALL'?S.escola:'toda a rede'))+kp([[f0(tot),'matrículas'],[f0(ri)+' ('+dc(100*ri/tot)+'%)','em risco'],[dc(r.reduce((s,x)=>s+x.media_g3*x.total_matriculas,0)/tot,2),'média final'],[dc(r.reduce((s,x)=>s+x.taxa_aprovacao*x.total_matriculas,0)/tot)+'%','aprovação']])+
+ `<div class="grid g2"><div class="card"><div class="chartbox"><canvas id="c1"></canvas></div></div><div class="card"><div class="chartbox"><canvas id="c2"></canvas></div></div></div><div class="card"><div class="sec" style="margin-top:0">Por escola e disciplina</div>${tabela(r,['escola','disciplina','total_matriculas','qtd_em_risco','pct_em_risco','media_g2','media_g3','taxa_aprovacao'])}</div>
+ <div class="card"><div class="sec" style="margin-top:0">O que se relaciona com o rendimento?</div><div id="box"></div></div>${busca()}`;
+ chart('c1',{type:'bar',data:{labels:r.map(rot),datasets:[bar('% em risco',r.map(x=>+x.pct_em_risco),LA)]},options:{plugins:{title:{display:true,text:'% de alunos em risco'}}}});
+ chart('c2',{type:'bar',data:{labels:r.map(rot),datasets:[bar('Aprovação %',r.map(x=>+x.taxa_aprovacao),AZ)]},options:{plugins:{title:{display:true,text:'Taxa de aprovação (%)'}}}});explorar('box',['estudo','deslocamento','moradia','internet','apoio_escolar','apoio_familiar','atividades','pais'],'estudo');att()}
+async function viewRev(){const r=await api('/api/revisao');$('app').innerHTML=banner('Revisão de cadastros ambíguos (R8)',r.length+' registros marcados na carga')+`<div class="card">${tabela(r,['id_aluno','escola','sexo','idade','endereco','disciplinas'],'prontuario')}</div>`}
+// ---- Psicólogo
+async function viewPsi(){PAN=await api('/api/panorama');const todas=S.login=='ALL';
+ $('app').innerHTML=banner('Panorama psicossocial','Indicadores agregados de bem-estar · '+(S.escola&&S.escola!='ALL'?S.escola:'todas as escolas'))+
+ (todas?`<div class="card"><div class="frow">${fld('Escola','<select id="fe" onchange="S.escola=this.value==\'ALL\'?\'\':this.value;viewPsi()"><option value="ALL">Todas as escolas</option><option value="GP">Gabriel Pereira</option><option value="MS">Mousinho da Silveira</option></select>')}</div></div>`:'')+
+ kp([[pct('saude',n=>n<=2),'saúde ruim ou muito ruim'],[pct('familia',n=>n<=2),'relação familiar fraca'],[pct('walc',n=>n>=4),'álcool alto no fim de semana'],[pct('namoro',n=>n=='true'),'em relacionamento'],[pct('superior',n=>n=='true'),'querem ensino superior']])+
+ `<div class="card"><div class="sec" style="margin-top:0">Fatores psicossociais × rendimento e risco</div><div id="box"></div></div>${busca()}`;
+ if(todas)fe.value=S.escola||'ALL';explorar('box',['familia','saude','tempo_livre','saidas','dalc','walc','namoro','superior'],'walc');att()}
+// ---- Aluno
+async function viewAluno(){const a=await api('/api/aluno/'+S.aluno),dis=a.disciplinas;
+ $('app').innerHTML=banner('Boletim do aluno '+a.id_aluno,a.escola)+(dis.some(d=>d.em_risco)?'<div class="alert">Atenção: você está em risco em '+dis.filter(d=>d.em_risco).map(d=>fv('codigo',d.codigo)).join(' e ')+'. '+(a.apoio_escolar?'Você já tem apoio escolar ativo.':'Peça apoio escolar abaixo.')+'</div>':'')+
+ `<div class="card">${tabela(dis,['codigo','g1','g2','g3','media_periodos','faltas','variacao_g1_g3','situacao_final','em_risco'])}</div>
+ ${a.apoio_escolar?'<p class="box">Apoio escolar já ativo</p>':'<p><button class="a" onclick="pedir()">Requisitar apoio escolar</button></p>'}
+ <div class="grid g2"><div class="card"><div class="chartbox"><canvas id="ln"></canvas></div></div><div class="card"><div class="chartbox"><canvas id="rd"></canvas></div><p class="mut">${dis.length>1?'Média das duas disciplinas.':'Disciplina cursada: '+fv('codigo',dis[0].codigo)+'.'}</p></div></div>`;
+ chart('ln',{type:'line',data:{labels:['1º período','2º período','Final'],datasets:dis.map((d,i)=>({label:fv('codigo',d.codigo),data:[d.g1,d.g2,d.g3],borderColor:i?AZ:LA,backgroundColor:'transparent',borderWidth:3}))},options:{plugins:{title:{display:true,text:'Evolução das notas'}}}});radar('rd',a.id_aluno,'Tempo livre')}
+async function pedir(){try{await api('/api/solicitar-apoio',{method:'POST'});viewAluno()}catch(e){}}
+landing();
+</script></body></html>
